@@ -128,7 +128,7 @@ export const GasSettingsModal: React.FC<GasSettingsModalProps> = ({
               <p className="text-xs opacity-90 leading-relaxed">
                 {config.isConnected
                   ? '디벗 1호기와 2호기, 그리고 교실 전자칠판이 같은 구글 시트를 통해 실시간으로 동기화됩니다.'
-                  : '구글 시트 연동 전에도 브라우저 로컬 저장소(localStorage)를 통해 뽑기 접수와 통계가 정상 작동합니다.'}
+                  : '구글 시트 연동 전에도 브라우저 로컬 저장소(localStorage)를 통해 퀴즈 상품 접수와 통계가 정상 작동합니다.'}
               </p>
             </div>
           </div>
@@ -225,13 +225,15 @@ export const GasSettingsModal: React.FC<GasSettingsModalProps> = ({
               <label className="text-xs font-bold text-slate-700 block">
                 배포받은 구글 웹 앱 URL (Web App URL)
               </label>
-              <button
-                type="button"
-                onClick={() => setUrl(DEFAULT_GAS_WEB_APP_URL)}
-                className="text-[11px] text-indigo-600 hover:text-indigo-800 font-semibold"
-              >
-                기본 학교 시트 주소 채우기
-              </button>
+              {DEFAULT_GAS_WEB_APP_URL && (
+                <button
+                  type="button"
+                  onClick={() => setUrl(DEFAULT_GAS_WEB_APP_URL)}
+                  className="text-[11px] text-indigo-600 hover:text-indigo-800 font-semibold"
+                >
+                  기본 학교 시트 주소 채우기
+                </button>
+              )}
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">

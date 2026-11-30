@@ -1,22 +1,23 @@
-import { ClaimRecord, GoogleSheetsConfig } from '../types';
+import { ClaimRecord } from '../types';
+import { PRIZES } from '../constants/prizes';
 
 export const CODE_GS_SCRIPT = `/**
- * [추억의 뽑기 상품 수령 관리 시스템] 구글 앱스 스크립트 (Code.gs)
+ * [11월 보건교육 퀴즈 상품 수령 관리 시스템] 구글 앱스 스크립트 (Code.gs)
  * 
  * [설치 및 배포 가이드]
- * 1. 새 구글 스프레드시트 생성 (예: "추억의 뽑기 수령 명단")
+ * 1. 새 구글 스프레드시트 생성 (예: "11월 보건교육 퀴즈 상품 수령 명단")
  * 2. 상단 메뉴 [확장 프로그램] -> [Apps Script] 클릭
  * 3. 기존 코드 전체를 지우고 이 스크립트 내용을 그대로 붙여넣기
  * 4. 오른쪽 상단 [배포] -> [새 배포] 클릭
  * 5. 톱니바퀴 아이콘 -> [웹 앱] 선택
- *    - 설명: 뽑기 수령 연동 API
+ *    - 설명: 11월 보건교육 퀴즈 상품 연동 API
  *    - 다음 사용자로 실행: [나] (본인 구글 계정)
  *    - 액세스 권한이 있는 사용자: [모든 사용자] (⚠️ 매우 중요! 로그인이 필요 없어야 태블릿에서 동작함)
  * 6. [배포] 버튼 클릭 후 표시되는 "웹 앱 URL"(https://script.google.com/macros/s/.../exec)을 복사하여
- *    뽑기 웹앱의 [구글 시트 연동 설정]에 붙여넣기하세요!
+ *    웹앱의 [구글 시트 연동 설정]에 붙여넣기하세요!
  */
 
-const SHEET_NAME = '수령기록';
+const SHEET_NAME = '11월보건퀴즈_수령기록';
 const HEADERS = ['등록일시', '고유ID', '구분', '학년', '반', '이름', '직책/역할', '당첨상품', '등수', '접수기기'];
 
 function getOrCreateSheet() {
@@ -246,7 +247,14 @@ export async function fetchRecordsFromGas(url: string): Promise<ClaimRecord[] | 
 
     const data = await res.json();
     if (data && data.status === 'success' && Array.isArray(data.records)) {
-      return data.records;
+      return data.records.map((rec: ClaimRecord) => {
+        if (rec.prizeId) return rec;
+        const matched = PRIZES.find((p) => p.name === rec.prizeName);
+        return {
+          ...rec,
+          prizeId: matched ? matched.id : rec.prizeId || '',
+        };
+      });
     }
     return null;
   } catch (error) {

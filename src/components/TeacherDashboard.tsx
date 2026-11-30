@@ -1,14 +1,15 @@
 import React, { useState, useMemo } from 'react';
 import { 
   Sparkles, 
-  ShieldAlert, 
-  Heart, 
-  Wind, 
+  Timer,
+  Moon,
   Cookie, 
-  IceCream, 
+  Droplets,
+  Zap,
+  Heart, 
+  CupSoda,
   Maximize2, 
   Minimize2, 
-  Download, 
   Printer, 
   Trash2, 
   Search, 
@@ -19,8 +20,6 @@ import {
   CheckCircle2, 
   Clock, 
   FileSpreadsheet, 
-  Settings, 
-  AlertTriangle,
   RotateCcw,
   Plus,
   QrCode
@@ -138,7 +137,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     const link = document.createElement('a');
     const today = new Date().toISOString().slice(0, 10).replace(/-/g, '');
     link.setAttribute('href', url);
-    link.setAttribute('download', `추억의뽑기_수령현황_${today}.csv`);
+    link.setAttribute('download', `11월보건교육퀴즈_수령현황_${today}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -152,18 +151,20 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   // Helper for Prize Icon
   const renderPrizeIcon = (iconName: string, className: string) => {
     switch (iconName) {
-      case 'Sparkles':
-        return <Sparkles className={className} />;
-      case 'ShieldAlert':
-        return <ShieldAlert className={className} />;
-      case 'Heart':
-        return <Heart className={className} />;
-      case 'Wind':
-        return <Wind className={className} />;
+      case 'Timer':
+        return <Timer className={className} />;
+      case 'Moon':
+        return <Moon className={className} />;
       case 'Cookie':
         return <Cookie className={className} />;
-      case 'IceCream':
-        return <IceCream className={className} />;
+      case 'Droplets':
+        return <Droplets className={className} />;
+      case 'Zap':
+        return <Zap className={className} />;
+      case 'Heart':
+        return <Heart className={className} />;
+      case 'CupSoda':
+        return <CupSoda className={className} />;
       default:
         return <Sparkles className={className} />;
     }
@@ -176,7 +177,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-100">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               실시간 전자칠판 모니터링
             </span>
@@ -187,10 +188,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             )}
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-1">
-            추억의 뽑기 실시간 상품 수령 현황
+            11월 보건교육 퀴즈 실시간 상품 수령 현황
           </h2>
           <p className="text-xs sm:text-sm text-slate-500">
-            양쪽 디벗 태블릿에서 접수되는 내역이 실시간으로 집계 및 반영됩니다
+            양쪽 디벗 태블릿에서 접수되는 퀴즈 상품 수령 내역이 실시간으로 집계 및 반영됩니다
           </p>
         </div>
 
@@ -283,7 +284,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             </span>
             <span className="text-xs font-bold text-slate-400">명</span>
           </div>
-          <p className="text-xs text-slate-400 mt-1">6종류 당첨 품목</p>
+          <p className="text-xs text-slate-400 mt-1">{PRIZES.length}종류 당첨 품목</p>
         </div>
 
         {/* Claimed */}
@@ -339,19 +340,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
       </div>
 
-      {/* 6 Prize Inventory Detail Cards */}
+      {/* 7 Prize Inventory Detail Cards */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
             <span>품목별 잔여 재고 현황</span>
-            <span className="text-xs font-medium text-slate-400">(총 6종류)</span>
+            <span className="text-xs font-medium text-slate-400">(총 {PRIZES.length}종류)</span>
           </h3>
           <span className="text-xs text-slate-500 hidden sm:inline">
             실시간 2대 디벗 자동 동기화
           </span>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3">
           {PRIZES.map((prize) => {
             const stat = prizeStats[prize.id];
             const claimed = stat ? stat.claimedCount : 0;
@@ -377,11 +378,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                         : prize.rank === 2
                         ? 'bg-rose-100 text-rose-800'
                         : prize.rank === 3
-                        ? 'bg-pink-100 text-pink-800'
+                        ? 'bg-orange-100 text-orange-800'
                         : prize.rank === 4
                         ? 'bg-teal-100 text-teal-800'
                         : prize.rank === 5
                         ? 'bg-indigo-100 text-indigo-800'
+                        : prize.rank === 6
+                        ? 'bg-pink-100 text-pink-800'
                         : 'bg-sky-100 text-sky-800'
                     }`}
                   >

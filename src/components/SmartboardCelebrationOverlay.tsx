@@ -12,42 +12,35 @@ interface SmartboardCelebrationOverlayProps {
 export const SmartboardCelebrationOverlay: React.FC<SmartboardCelebrationOverlayProps> = ({
   claim,
   onClose,
-  autoCloseSeconds = 5,
+  autoCloseSeconds = 2,
 }) => {
   const [secondsRemaining, setSecondsRemaining] = useState<number>(autoCloseSeconds);
 
   useEffect(() => {
     if (!claim) return;
 
+    // Reset countdown for each incoming claim
+    setSecondsRemaining(autoCloseSeconds);
+
     // Trigger celebration effects
     const isTopRank = claim.prizeRank <= 2;
-    triggerConfetti(true);
+    triggerConfetti(isTopRank);
     playAudioFeedback(isTopRank ? 'grand' : 'success');
 
-    // Second wave of confetti for top prizes
-    let secondTimer: NodeJS.Timeout | null = null;
-    if (isTopRank) {
-      secondTimer = setTimeout(() => {
-        triggerConfetti(true);
-      }, 1200);
-    }
+    // Auto-advance after exact duration (2 seconds)
+    const timeout = setTimeout(() => {
+      onClose();
+    }, autoCloseSeconds * 1000);
 
-    setSecondsRemaining(autoCloseSeconds);
     const interval = setInterval(() => {
-      setSecondsRemaining((prev) => {
-        if (prev <= 1) {
-          onClose();
-          return 0;
-        }
-        return prev - 1;
-      });
+      setSecondsRemaining((prev) => Math.max(0, prev - 1));
     }, 1000);
 
     return () => {
+      clearTimeout(timeout);
       clearInterval(interval);
-      if (secondTimer) clearTimeout(secondTimer);
     };
-  }, [claim, autoCloseSeconds, onClose]);
+  }, [claim?.id, autoCloseSeconds, onClose]);
 
   if (!claim) return null;
 
@@ -111,7 +104,7 @@ export const SmartboardCelebrationOverlay: React.FC<SmartboardCelebrationOverlay
         {/* Sub Header Kicker */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/25 text-white/95 text-sm sm:text-base font-black tracking-wide mb-3 backdrop-blur-xs">
           <Sparkles className="w-4 h-4 text-amber-300 animate-spin" />
-          <span>추억의 뽑기 실시간 당첨!</span>
+          <span>11월 보건교육 퀴즈 실시간 당첨!</span>
           <Sparkles className="w-4 h-4 text-amber-300 animate-spin" />
         </div>
 
@@ -150,14 +143,14 @@ export const SmartboardCelebrationOverlay: React.FC<SmartboardCelebrationOverlay
 
           <div className="flex items-center gap-3">
             <span className="font-semibold text-white/90">
-              {secondsRemaining}초 후 자동 닫힘
+              {secondsRemaining}초 후 다음으로 전환
             </span>
             <button
               type="button"
               onClick={onClose}
               className="px-4 py-2 bg-white text-slate-900 font-bold rounded-xl hover:bg-slate-100 active:scale-95 transition-all shadow-md text-xs sm:text-sm"
             >
-              확인
+              다음 / 확인
             </button>
           </div>
         </div>

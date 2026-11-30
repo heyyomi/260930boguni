@@ -1,13 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Sparkles, 
-  ShieldAlert, 
-  Heart, 
-  Wind, 
+  Timer,
+  Moon,
   Cookie, 
-  IceCream, 
+  Droplets,
+  Zap,
+  Heart, 
+  CupSoda,
   CheckCircle2, 
-  AlertCircle, 
   RotateCcw, 
   User, 
   Briefcase, 
@@ -55,21 +56,22 @@ export const StudentInputForm: React.FC<StudentInputFormProps> = ({
     nameInputRef.current?.focus();
   }, [userType]);
 
-  // Auto-reset timer for the success celebration card
+  // Auto-reset timer for the success celebration card (2 seconds fast turnover)
   useEffect(() => {
     if (!lastSubmitted) return;
-    setAutoResetTimer(3);
+    setAutoResetTimer(2);
+    const timeout = setTimeout(() => {
+      setLastSubmitted(null);
+    }, 2000);
+
     const interval = setInterval(() => {
-      setAutoResetTimer((prev) => {
-        if (prev <= 1) {
-          setLastSubmitted(null);
-          return 0;
-        }
-        return prev - 1;
-      });
+      setAutoResetTimer((prev) => Math.max(0, prev - 1));
     }, 1000);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(timeout);
+      clearInterval(interval);
+    };
   }, [lastSubmitted]);
 
   // Handle Form Submission
@@ -157,18 +159,20 @@ export const StudentInputForm: React.FC<StudentInputFormProps> = ({
   // Helper to render prize icon
   const renderPrizeIcon = (iconName: string, className: string) => {
     switch (iconName) {
-      case 'Sparkles':
-        return <Sparkles className={className} />;
-      case 'ShieldAlert':
-        return <ShieldAlert className={className} />;
-      case 'Heart':
-        return <Heart className={className} />;
-      case 'Wind':
-        return <Wind className={className} />;
+      case 'Timer':
+        return <Timer className={className} />;
+      case 'Moon':
+        return <Moon className={className} />;
       case 'Cookie':
         return <Cookie className={className} />;
-      case 'IceCream':
-        return <IceCream className={className} />;
+      case 'Droplets':
+        return <Droplets className={className} />;
+      case 'Zap':
+        return <Zap className={className} />;
+      case 'Heart':
+        return <Heart className={className} />;
+      case 'CupSoda':
+        return <CupSoda className={className} />;
       default:
         return <Sparkles className={className} />;
     }
@@ -180,15 +184,15 @@ export const StudentInputForm: React.FC<StudentInputFormProps> = ({
       {/* Booth Header & Device Identifier */}
       <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+          <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center font-bold">
             <Tablet className="w-4 h-4" />
           </div>
           <div>
             <h2 className="text-sm sm:text-base font-bold text-slate-900">
-              추억의 뽑기 수령 등록 데스크
+              11월 보건교육 퀴즈 상품 수령 데스크
             </h2>
             <p className="text-xs text-slate-500">
-              동아리 운영 부스 전용 · 학생 정보를 확인 후 상품을 지급해 주세요
+              보건교육 퀴즈 운영 부스 · 학생 정보를 확인 후 상품을 지급해 주세요
             </p>
           </div>
         </div>
@@ -451,7 +455,7 @@ export const StudentInputForm: React.FC<StudentInputFormProps> = ({
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-slate-500 tracking-wider">
-              3단계: 당첨된 상품 선택 (총 6종류)
+              3단계: 당첨된 상품 선택 (총 {PRIZES.length}종류)
             </label>
             <span className="text-xs text-slate-500">
               터치하여 당첨 상품을 지정하세요
@@ -496,11 +500,13 @@ export const StudentInputForm: React.FC<StudentInputFormProps> = ({
                           : prize.rank === 2
                           ? 'bg-rose-100 text-rose-800 border border-rose-200'
                           : prize.rank === 3
-                          ? 'bg-pink-100 text-pink-800'
+                          ? 'bg-orange-100 text-orange-800'
                           : prize.rank === 4
                           ? 'bg-teal-100 text-teal-800'
                           : prize.rank === 5
                           ? 'bg-indigo-100 text-indigo-800'
+                          : prize.rank === 6
+                          ? 'bg-pink-100 text-pink-800'
                           : 'bg-sky-100 text-sky-800'
                       }`}
                     >

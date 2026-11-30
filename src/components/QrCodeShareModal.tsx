@@ -90,7 +90,7 @@ export const QrCodeShareModal: React.FC<QrCodeShareModalProps> = ({
   const handleDownloadImage = () => {
     if (!canvasRef.current) return;
     const link = document.createElement('a');
-    link.download = `추억의뽑기_${targetType === 'student' ? '디벗접수용' : '전자칠판용'}_QR.png`;
+    link.download = `11월보건교육퀴즈_${targetType === 'student' ? '디벗접수용' : '전자칠판용'}_QR.png`;
     link.href = canvasRef.current.toDataURL('image/png');
     link.click();
   };
@@ -108,26 +108,26 @@ export const QrCodeShareModal: React.FC<QrCodeShareModalProps> = ({
       <!DOCTYPE html>
       <html>
       <head>
-        <title>추억의 뽑기 QR 코드 부스 안내장</title>
+        <title>11월 보건교육 퀴즈 QR 코드 부스 안내장</title>
         <meta charset="utf-8" />
         <style>
           body { font-family: sans-serif; text-align: center; padding: 40px; margin: 0; }
-          .poster { border: 4px solid #4f46e5; border-radius: 24px; padding: 40px 20px; max-width: 500px; margin: 0 auto; }
+          .poster { border: 4px solid #0d9488; border-radius: 24px; padding: 40px 20px; max-width: 500px; margin: 0 auto; }
           h1 { color: #1e1b4b; font-size: 26px; margin: 0 0 10px; }
           p.desc { color: #475569; font-size: 16px; margin: 0 0 30px; }
           .qr-img { width: 280px; height: 280px; margin-bottom: 20px; }
-          .badge { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 6px 16px; border-radius: 999px; font-weight: bold; font-size: 14px; margin-bottom: 20px; }
+          .badge { display: inline-block; background: #ccfbf1; color: #0f766e; padding: 6px 16px; border-radius: 999px; font-weight: bold; font-size: 14px; margin-bottom: 20px; }
           .footer { font-size: 13px; color: #94a3b8; margin-top: 30px; }
         </style>
       </head>
       <body>
         <div class="poster">
-          <div class="badge">🎁 학교 축제 · 학급 이벤트</div>
-          <h1>추억의 뽑기 상품 수령 데스크</h1>
-          <p class="desc">카메라나 디벗(태블릿)으로 QR 코드를 스캔하여<br>당첨된 상품을 등록하세요!</p>
+          <div class="badge">🩺 11월 보건교육 퀴즈 이벤트</div>
+          <h1>11월 보건교육 퀴즈 상품 수령 데스크</h1>
+          <p class="desc">카메라나 디벗(태블릿)으로 QR 코드를 스캔하여<br>퀴즈 당첨 상품을 등록하세요!</p>
           <img src="${qrDataUrl}" class="qr-img" />
-          <div style="font-size: 14px; font-weight: bold; color: #4f46e5;">스마트폰 카메라로 비추면 바로 열립니다</div>
-          <div class="footer">추억의 뽑기 상품 수령 관리 시스템</div>
+          <div style="font-size: 14px; font-weight: bold; color: #0d9488;">스마트폰 카메라로 비추면 바로 열립니다</div>
+          <div class="footer">11월 보건교육 퀴즈 상품 수령 관리 시스템</div>
         </div>
         <script>
           window.onload = function() { window.print(); }

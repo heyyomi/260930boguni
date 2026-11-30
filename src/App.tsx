@@ -20,7 +20,7 @@ import {
 } from './services/gasService';
 import { generateSampleRecords } from './utils/sampleData';
 
-const SYNC_CHANNEL_NAME = 'school_lucky_draw_sync_channel';
+const SYNC_CHANNEL_NAME = 'health_quiz_nov_sync_channel';
 
 export default function App() {
   // Mode: student (디벗 부스 접수) | teacher (전자칠판 대시보드)
@@ -34,8 +34,23 @@ export default function App() {
   const [isTeacherAuthModalOpen, setIsTeacherAuthModalOpen] = useState<boolean>(false);
   const [isQrModalOpen, setIsQrModalOpen] = useState<boolean>(false);
 
-  // Real-time Celebratory Overlay for Classroom Smartboard
-  const [celebrationClaim, setCelebrationClaim] = useState<ClaimRecord | null>(null);
+  // Real-time Celebratory Overlay for Classroom Smartboard with Fast 2-second Queue
+  const [celebrationQueue, setCelebrationQueue] = useState<ClaimRecord[]>([]);
+  const celebrationClaim = celebrationQueue[0] || null;
+
+  const handleDismissCelebration = useCallback(() => {
+    setCelebrationQueue((prev) => (prev.length > 0 ? prev.slice(1) : []));
+  }, []);
+
+  const queueCelebration = useCallback((records: ClaimRecord | ClaimRecord[]) => {
+    const list = Array.isArray(records) ? records : [records];
+    if (list.length === 0) return;
+    setCelebrationQueue((prev) => {
+      // Append new claims, capping backlog at 3 so celebration never delays
+      const combined = [...prev, ...list];
+      return combined.slice(-3);
+    });
+  }, []);
 
   // Tablet Device Identity (디벗 1호기 / 디벗 2호기)
   const [deviceLabel, setDeviceLabel] = useState<string>(() => {
@@ -58,9 +73,10 @@ export default function App() {
         // fallback
       }
     }
+    const hasDefaultUrl = Boolean(DEFAULT_GAS_WEB_APP_URL && DEFAULT_GAS_WEB_APP_URL.trim().startsWith('http'));
     const defaultCfg: GoogleSheetsConfig = {
-      webAppUrl: DEFAULT_GAS_WEB_APP_URL,
-      isConnected: true,
+      webAppUrl: hasDefaultUrl ? DEFAULT_GAS_WEB_APP_URL : '',
+      isConnected: hasDefaultUrl,
       lastSyncAt: null,
       autoSync: true,
       syncInterval: 5,
@@ -105,9 +121,9 @@ export default function App() {
         if (event.data.type === 'SYNC_CLAIMS' && Array.isArray(event.data.claims)) {
           setClaims(event.data.claims);
         } else if (event.data.type === 'NEW_CLAIM' && event.data.claim) {
-          // If this window is in teacher mode, pop the celebration overlay!
+          // If this window is in teacher mode, queue the celebration overlay!
           if (currentMode === 'teacher') {
-            setCelebrationClaim(event.data.claim);
+            queueCelebration(event.data.claim);
           }
         }
       };
@@ -118,7 +134,7 @@ export default function App() {
     return () => {
       channel?.close();
     };
-  }, [currentMode]);
+  }, [currentMode, queueCelebration]);
 
   // Save claims to localStorage whenever updated & notify broadcast
   const updateClaims = useCallback((newClaimsOrUpdater: ClaimRecord[] | ((prev: ClaimRecord[]) => ClaimRecord[])) => {
@@ -152,7 +168,7 @@ export default function App() {
 
         // If in teacher mode and new winners just entered on another device, celebrate!
         if (newUnseen.length > 0 && currentMode === 'teacher') {
-          setCelebrationClaim(newUnseen[0]);
+          queueCelebration(newUnseen.slice(0, 2));
         }
 
         setClaims(() => {
@@ -220,7 +236,7 @@ export default function App() {
 
     // 3. If currently in teacher mode on this screen as well, celebrate directly
     if (currentMode === 'teacher') {
-      setCelebrationClaim(newRecord);
+      queueCelebration(newRecord);
     }
 
     // 4. Post to Google Sheets if connected
@@ -250,6 +266,7 @@ export default function App() {
   const handleClearAllClaims = () => {
     updateClaims([]);
     seenClaimIdsRef.current.clear();
+    setCelebrationQueue([]);
   };
 
   // Generate Sample Data for Demo
@@ -275,7 +292,7 @@ export default function App() {
       deviceLabel: '디벗 1호기',
       syncedToGoogleSheet: false,
     };
-    setCelebrationClaim(testClaim);
+    queueCelebration(testClaim);
   };
 
   // Save GAS Config
@@ -316,7 +333,9 @@ export default function App() {
     const stats: Record<string, PrizeStat> = {};
 
     PRIZES.forEach((prize) => {
-      const claimedCount = claims.filter((c) => c.prizeId === prize.id).length;
+      const claimedCount = claims.filter(
+        (c) => c.prizeId === prize.id || (!c.prizeId && c.prizeName === prize.name)
+      ).length;
       const remainingCount = Math.max(0, prize.quota - claimedCount);
       const percentage = Math.min(100, Math.round((claimedCount / prize.quota) * 100));
       const isSoldOut = remainingCount <= 0;
@@ -390,7 +409,7 @@ export default function App() {
       <footer className="border-t border-slate-200/80 bg-white/60 py-4 px-4 text-center text-xs text-slate-400">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <p>
-            추억의 뽑기 수령 관리 시스템 · 학교 축제 및 학급 행사 지원
+            11월 보건교육 퀴즈 상품 수령 관리 시스템 · 학교 보건교육 행사 지원
           </p>
           <div className="flex items-center gap-3">
             <button
@@ -451,11 +470,11 @@ export default function App() {
         onClose={() => setIsQrModalOpen(false)}
       />
 
-      {/* Smartboard Real-time Winner Celebration Popup with Confetti */}
+      {/* Smartboard Real-time Winner Celebration Popup with Confetti (2s rapid transition) */}
       <SmartboardCelebrationOverlay
         claim={celebrationClaim}
-        onClose={() => setCelebrationClaim(null)}
-        autoCloseSeconds={5}
+        onClose={handleDismissCelebration}
+        autoCloseSeconds={2}
       />
 
     </div>

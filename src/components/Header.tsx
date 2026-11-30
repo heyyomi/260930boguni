@@ -1,11 +1,10 @@
 import React from 'react';
 import { 
-  Sparkles, 
+  HeartPulse, 
   Monitor, 
   Tablet, 
   Settings, 
   Lock, 
-  Unlock, 
   Cloud, 
   CloudOff, 
   RefreshCw,
@@ -47,20 +46,20 @@ export const Header: React.FC<HeaderProps> = ({
           
           {/* Brand & Title */}
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-linear-to-br from-indigo-500 via-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-sm ring-2 ring-indigo-100">
-              <Sparkles className="w-5 h-5 text-amber-300" />
+            <div className="w-10 h-10 rounded-xl bg-linear-to-br from-emerald-500 via-teal-600 to-indigo-600 flex items-center justify-center text-white shadow-sm ring-2 ring-teal-100">
+              <HeartPulse className="w-5 h-5 text-white" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
-                  추억의 뽑기 수령 관리
+                  11월 보건교육 퀴즈 상품 관리
                 </h1>
-                <span className="hidden sm:inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
-                  학교 축제·학급용
+                <span className="hidden sm:inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-100">
+                  11월 보건교육
                 </span>
               </div>
               <p className="text-xs text-slate-500 hidden sm:block">
-                {currentMode === 'student' ? '디벗 실시간 당첨 상품 접수 데스크' : '교실 메인 전자칠판 실시간 대시보드'}
+                {currentMode === 'student' ? '디벗 실시간 퀴즈 상품 접수 데스크' : '교실 메인 전자칠판 실시간 대시보드'}
               </p>
             </div>
           </div>
