@@ -3,6 +3,7 @@ import {
   Sparkles, 
   Timer,
   Moon,
+  IceCreamCone,
   Cookie, 
   Droplets,
   Zap,
@@ -163,6 +164,8 @@ export const StudentInputForm: React.FC<StudentInputFormProps> = ({
         return <Timer className={className} />;
       case 'Moon':
         return <Moon className={className} />;
+      case 'IceCreamCone':
+        return <IceCreamCone className={className} />;
       case 'Cookie':
         return <Cookie className={className} />;
       case 'Droplets':
@@ -462,7 +465,7 @@ export const StudentInputForm: React.FC<StudentInputFormProps> = ({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {PRIZES.map((prize) => {
               const stat = prizeStats[prize.id];
               const remaining = stat ? stat.remainingCount : prize.quota;
@@ -500,12 +503,14 @@ export const StudentInputForm: React.FC<StudentInputFormProps> = ({
                           : prize.rank === 2
                           ? 'bg-rose-100 text-rose-800 border border-rose-200'
                           : prize.rank === 3
-                          ? 'bg-orange-100 text-orange-800'
+                          ? 'bg-violet-100 text-violet-800 border border-violet-200'
                           : prize.rank === 4
-                          ? 'bg-teal-100 text-teal-800'
+                          ? 'bg-orange-100 text-orange-800'
                           : prize.rank === 5
                           ? 'bg-indigo-100 text-indigo-800'
                           : prize.rank === 6
+                          ? 'bg-teal-100 text-teal-800'
+                          : prize.rank === 7
                           ? 'bg-pink-100 text-pink-800'
                           : 'bg-sky-100 text-sky-800'
                       }`}

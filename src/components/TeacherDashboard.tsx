@@ -3,6 +3,7 @@ import {
   Sparkles, 
   Timer,
   Moon,
+  IceCreamCone,
   Cookie, 
   Droplets,
   Zap,
@@ -90,8 +91,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         return false;
       }
       // Prize filter
-      if (filters.prizeId !== 'all' && claim.prizeId !== filters.prizeId) {
-        return false;
+      if (filters.prizeId !== 'all') {
+        const targetPrize = PRIZES.find((p) => p.id === filters.prizeId);
+        if (claim.prizeId !== filters.prizeId && (!targetPrize || claim.prizeName !== targetPrize.name)) {
+          return false;
+        }
       }
       // Search query (name or role)
       if (filters.searchQuery.trim()) {
@@ -155,6 +159,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         return <Timer className={className} />;
       case 'Moon':
         return <Moon className={className} />;
+      case 'IceCreamCone':
+        return <IceCreamCone className={className} />;
       case 'Cookie':
         return <Cookie className={className} />;
       case 'Droplets':
@@ -340,7 +346,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
       </div>
 
-      {/* 7 Prize Inventory Detail Cards */}
+      {/* 8 Prize Inventory Detail Cards */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
@@ -352,7 +358,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {PRIZES.map((prize) => {
             const stat = prizeStats[prize.id];
             const claimed = stat ? stat.claimedCount : 0;
@@ -378,12 +384,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                         : prize.rank === 2
                         ? 'bg-rose-100 text-rose-800'
                         : prize.rank === 3
-                        ? 'bg-orange-100 text-orange-800'
+                        ? 'bg-violet-100 text-violet-800'
                         : prize.rank === 4
-                        ? 'bg-teal-100 text-teal-800'
+                        ? 'bg-orange-100 text-orange-800'
                         : prize.rank === 5
                         ? 'bg-indigo-100 text-indigo-800'
                         : prize.rank === 6
+                        ? 'bg-teal-100 text-teal-800'
+                        : prize.rank === 7
                         ? 'bg-pink-100 text-pink-800'
                         : 'bg-sky-100 text-sky-800'
                     }`}

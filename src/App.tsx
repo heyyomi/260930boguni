@@ -334,7 +334,7 @@ export default function App() {
 
     PRIZES.forEach((prize) => {
       const claimedCount = claims.filter(
-        (c) => c.prizeId === prize.id || (!c.prizeId && c.prizeName === prize.name)
+        (c) => c.prizeId === prize.id || c.prizeName === prize.name
       ).length;
       const remainingCount = Math.max(0, prize.quota - claimedCount);
       const percentage = Math.min(100, Math.round((claimedCount / prize.quota) * 100));
