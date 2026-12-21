@@ -76,7 +76,7 @@ export const TeacherPasswordModal: React.FC<TeacherPasswordModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center">
               <Lock className="w-4 h-4" />
             </div>
             <div>
@@ -105,7 +105,7 @@ export const TeacherPasswordModal: React.FC<TeacherPasswordModalProps> = ({
                 setErrorMsg('');
               }}
               placeholder="비밀번호 8자리 입력"
-              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-lg font-mono tracking-widest text-slate-900 focus:outline-hidden focus:bg-white focus:ring-2 focus:ring-indigo-500 transition-all"
+              className="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-center text-lg font-mono tracking-widest text-slate-900 focus:outline-hidden focus:bg-white focus:ring-2 focus:ring-emerald-700 transition-all"
             />
           </div>
 
@@ -153,7 +153,7 @@ export const TeacherPasswordModal: React.FC<TeacherPasswordModalProps> = ({
 
           <button
             type="submit"
-            className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-98 text-white font-bold text-sm rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 mt-2"
+            className="w-full py-3 bg-emerald-800 hover:bg-emerald-900 active:scale-98 text-white font-bold text-sm rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 mt-2"
           >
             <span>확인 후 대시보드 열기</span>
             <ArrowRight className="w-4 h-4" />

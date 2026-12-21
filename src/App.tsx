@@ -20,7 +20,7 @@ import {
 } from './services/gasService';
 import { generateSampleRecords } from './utils/sampleData';
 
-const SYNC_CHANNEL_NAME = 'health_quiz_nov_sync_channel';
+const SYNC_CHANNEL_NAME = 'health_quiz_dec_xmas_sync_channel';
 
 export default function App() {
   // Mode: student (디벗 부스 접수) | teacher (전자칠판 대시보드)
@@ -353,7 +353,7 @@ export default function App() {
   }, [claims]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 font-sans text-slate-900 selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] font-sans text-slate-900 selection:bg-rose-700 selection:text-white">
       
       {/* Top Navigation Bar */}
       <Header
@@ -406,16 +406,16 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200/80 bg-white/60 py-4 px-4 text-center text-xs text-slate-400">
+      <footer className="border-t border-stone-200/80 bg-white/70 py-4 px-4 text-center text-xs text-stone-400">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <p>
-            11월 보건교육 퀴즈 상품 수령 관리 시스템 · 학교 보건교육 행사 지원
+            12월 보건교육 퀴즈 크리스마스 상품 수령 관리 시스템 · 학교 보건교육 행사 지원
           </p>
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setIsQrModalOpen(true)}
-              className="hover:text-slate-600 transition-colors font-medium text-indigo-600"
+              className="hover:text-rose-900 transition-colors font-medium text-rose-700"
             >
               QR 코드 공유
             </button>

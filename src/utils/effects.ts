@@ -4,8 +4,8 @@ export function triggerConfetti(isGrandPrize: boolean = false) {
   if (typeof window === 'undefined') return;
 
   if (isGrandPrize) {
-    // Huge golden celebration for 1등, 2등
-    const duration = 2500;
+    // Festive Christmas gold & holly celebration for 1등, 2등
+    const duration = 2200;
     const end = Date.now() + duration;
 
     const frame = () => {
@@ -14,14 +14,14 @@ export function triggerConfetti(isGrandPrize: boolean = false) {
         angle: 60,
         spread: 55,
         origin: { x: 0 },
-        colors: ['#F59E0B', '#EF4444', '#10B981', '#3B82F6', '#8B5CF6'],
+        colors: ['#DC2626', '#15803D', '#F59E0B', '#FEF3C7', '#FFFFFF'],
       });
       confetti({
         particleCount: 5,
         angle: 120,
         spread: 55,
         origin: { x: 1 },
-        colors: ['#F59E0B', '#FCD34D', '#F43F5E', '#06B6D4', '#EC4899'],
+        colors: ['#BE123C', '#166534', '#FBBF24', '#FDE68A', '#FFFFFF'],
       });
 
       if (Date.now() < end) {
@@ -30,12 +30,12 @@ export function triggerConfetti(isGrandPrize: boolean = false) {
     };
     frame();
   } else {
-    // Crisp celebratory pop
+    // Crisp Christmas celebratory pop
     confetti({
       particleCount: 70,
       spread: 70,
       origin: { y: 0.65 },
-      colors: ['#3B82F6', '#10B981', '#F59E0B', '#6366F1', '#EC4899'],
+      colors: ['#DC2626', '#15803D', '#F59E0B', '#E11D48', '#FFFFFF'],
     });
   }
 }

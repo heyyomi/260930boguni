@@ -17,16 +17,16 @@ const SAMPLE_STUDENTS = [
 export function generateSampleRecords(): ClaimRecord[] {
   const now = Date.now();
   const samplePrizes = [
-    PRIZES[0], // 1등 스터디 타이머
-    PRIZES[1], // 2등 수면안대
-    PRIZES[2], // 3등 아이스크림
-    PRIZES[3], // 4등 단백질칩
-    PRIZES[4], // 5등 에너지바
-    PRIZES[5], // 6등 핸드크림
-    PRIZES[6], // 7등 립밤
-    PRIZES[6], // 7등 립밤
-    PRIZES[7], // 8등 비타민주스
-    PRIZES[7], // 8등 비타민주스
+    PRIZES[0], // 1등 크리스마스 스노우 볼
+    PRIZES[1], // 2등 귀여운 장갑
+    PRIZES[2], // 3등 캐롤 오르골
+    PRIZES[3], // 4등 꽃바구니 블록
+    PRIZES[4], // 5등 초코에몽
+    PRIZES[5], // 6등 크리스마스 블록
+    PRIZES[6], // 7등 밀카 초코
+    PRIZES[7], // 8등 핫팩 3개입
+    PRIZES[8], // 9등 에너지바
+    PRIZES[9], // 10등 수면양말
   ];
 
   return SAMPLE_STUDENTS.map((student, idx) => {

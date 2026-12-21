@@ -142,7 +142,7 @@ export const GasSettingsModal: React.FC<GasSettingsModalProps> = ({
 
             <ol className="space-y-2.5 text-xs text-slate-600">
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center shrink-0 text-xs">
+                <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 text-xs">
                   1
                 </span>
                 <span>
@@ -151,7 +151,7 @@ export const GasSettingsModal: React.FC<GasSettingsModalProps> = ({
                     href="https://sheets.new"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-indigo-600 hover:underline inline-flex items-center gap-0.5 font-medium"
+                    className="text-emerald-800 hover:underline inline-flex items-center gap-0.5 font-medium"
                   >
                     sheets.new 새 시트 열기 <ExternalLink className="w-3 h-3" />
                   </a>
@@ -159,7 +159,7 @@ export const GasSettingsModal: React.FC<GasSettingsModalProps> = ({
               </li>
 
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center shrink-0 text-xs">
+                <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 text-xs">
                   2
                 </span>
                 <span>
@@ -168,7 +168,7 @@ export const GasSettingsModal: React.FC<GasSettingsModalProps> = ({
               </li>
 
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center shrink-0 text-xs">
+                <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 text-xs">
                   3
                 </span>
                 <span>
@@ -177,7 +177,7 @@ export const GasSettingsModal: React.FC<GasSettingsModalProps> = ({
               </li>
 
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center shrink-0 text-xs">
+                <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 text-xs">
                   4
                 </span>
                 <span>
@@ -198,7 +198,7 @@ export const GasSettingsModal: React.FC<GasSettingsModalProps> = ({
               <button
                 type="button"
                 onClick={handleCopyCode}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold text-xs rounded-xl transition-all shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-800 hover:bg-emerald-900 active:scale-95 text-white font-semibold text-xs rounded-xl transition-all shadow-xs"
               >
                 {isCopied ? (
                   <>
