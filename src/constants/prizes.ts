@@ -83,8 +83,18 @@ export const PRIZES: PrizeConfig[] = [
     description: '추운 겨울철 야외 활동과 등하교 시 체온을 지켜주는 핫팩 3개 세트입니다.',
   },
   {
-    id: 'prize_9_energy_bar',
+    id: 'prize_9_vitamin_juice',
     rank: 9,
+    name: '비타민 주스',
+    quota: 30,
+    icon: 'Citrus',
+    badgeColor: 'amber',
+    tagline: '상큼하게 채우는 겨울 하루 비타민',
+    description: '추운 겨울철 면역력과 활력을 챙겨주는 상큼한 비타민 주스입니다.',
+  },
+  {
+    id: 'prize_10_energy_bar',
+    rank: 10,
     name: '에너지바',
     quota: 36,
     icon: 'Zap',
@@ -93,8 +103,8 @@ export const PRIZES: PrizeConfig[] = [
     description: '수업과 활동 중 간편하게 에너지를 채워주는 영양 에너지바입니다.',
   },
   {
-    id: 'prize_10_sleep_socks',
-    rank: 10,
+    id: 'prize_11_sleep_socks',
+    rank: 11,
     name: '수면양말',
     quota: 80,
     icon: 'Moon',
@@ -104,7 +114,7 @@ export const PRIZES: PrizeConfig[] = [
   },
 ];
 
-export const TOTAL_PRIZES_QUOTA = PRIZES.reduce((sum, p) => sum + p.quota, 0); // 243
+export const TOTAL_PRIZES_QUOTA = PRIZES.reduce((sum, p) => sum + p.quota, 0); // 273
 
 export const DEFAULT_TEACHER_PASSWORD = '43234323';
 export const DEFAULT_GAS_WEB_APP_URL: string = 'https://script.google.com/macros/s/AKfycbzS7g1R1Gl0aiVOXmDnImzXXw8RxhZk0u8DyLPMoFdpitwZ6tFqoAJSQApXNskCgvCr/exec';

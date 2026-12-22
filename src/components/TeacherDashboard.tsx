@@ -6,6 +6,7 @@ import {
   Music,
   Flower2,
   CupSoda,
+  Citrus,
   TreePine,
   Candy,
   Flame,
@@ -163,6 +164,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         return <Flower2 className={className} />;
       case 'CupSoda':
         return <CupSoda className={className} />;
+      case 'Citrus':
+        return <Citrus className={className} />;
       case 'TreePine':
         return <TreePine className={className} />;
       case 'Candy':
@@ -197,6 +200,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       case 8:
         return 'text-orange-700';
       case 9:
+        return 'text-amber-700';
+      case 10:
         return 'text-indigo-700';
       default:
         return 'text-teal-700';
@@ -375,7 +380,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
       </div>
 
-      {/* 10 Prize Inventory Detail Cards (2 clean rows of 5 on desktop/smartboard) */}
+      {/* 11 Prize Inventory Detail Cards (3 balanced rows: 4-4-3) */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
@@ -387,7 +392,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {PRIZES.map((prize) => {
             const stat = prizeStats[prize.id];
             const claimed = stat ? stat.claimedCount : 0;

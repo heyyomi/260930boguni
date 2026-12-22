@@ -6,6 +6,7 @@ import {
   Music,
   Flower2,
   CupSoda,
+  Citrus,
   TreePine,
   Candy,
   Flame,
@@ -171,6 +172,8 @@ export const StudentInputForm: React.FC<StudentInputFormProps> = ({
         return <Flower2 className={className} />;
       case 'CupSoda':
         return <CupSoda className={className} />;
+      case 'Citrus':
+        return <Citrus className={className} />;
       case 'TreePine':
         return <TreePine className={className} />;
       case 'Candy':
@@ -205,6 +208,8 @@ export const StudentInputForm: React.FC<StudentInputFormProps> = ({
       case 8:
         return 'text-orange-700';
       case 9:
+        return 'text-amber-700';
+      case 10:
         return 'text-indigo-700';
       default:
         return 'text-teal-700';
