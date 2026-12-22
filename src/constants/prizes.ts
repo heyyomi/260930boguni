@@ -66,7 +66,7 @@ export const PRIZES: PrizeConfig[] = [
     id: 'prize_7_milka_choco',
     rank: 7,
     name: '밀카 초코',
-    quota: 30,
+    quota: 45,
     icon: 'Candy',
     badgeColor: 'violet',
     tagline: '부드럽게 녹는 달콤한 밀카 초콜릿',
@@ -114,7 +114,7 @@ export const PRIZES: PrizeConfig[] = [
   },
 ];
 
-export const TOTAL_PRIZES_QUOTA = PRIZES.reduce((sum, p) => sum + p.quota, 0); // 273
+export const TOTAL_PRIZES_QUOTA = PRIZES.reduce((sum, p) => sum + p.quota, 0); // 288
 
 export const DEFAULT_TEACHER_PASSWORD = '43234323';
 export const DEFAULT_GAS_WEB_APP_URL: string = 'https://script.google.com/macros/s/AKfycbzS7g1R1Gl0aiVOXmDnImzXXw8RxhZk0u8DyLPMoFdpitwZ6tFqoAJSQApXNskCgvCr/exec';
