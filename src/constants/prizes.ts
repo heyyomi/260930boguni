@@ -107,7 +107,7 @@ export const PRIZES: PrizeConfig[] = [
 export const TOTAL_PRIZES_QUOTA = PRIZES.reduce((sum, p) => sum + p.quota, 0); // 243
 
 export const DEFAULT_TEACHER_PASSWORD = '43234323';
-export const DEFAULT_GAS_WEB_APP_URL: string = '';
+export const DEFAULT_GAS_WEB_APP_URL: string = 'https://script.google.com/macros/s/AKfycbzS7g1R1Gl0aiVOXmDnImzXXw8RxhZk0u8DyLPMoFdpitwZ6tFqoAJSQApXNskCgvCr/exec';
 
 export const STORAGE_KEYS = {
   CLAIMS: 'health_quiz_dec_xmas_claims_v1',
